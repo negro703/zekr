@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 import 'core/core.dart';
 import 'features/home/home.dart';
@@ -9,7 +10,11 @@ import 'features/settings/settings.dart';
 
 Future<void> main() async {
   // Ensure Flutter bindings are initialized before any async work.
-  WidgetsFlutterBinding.ensureInitialized();
+  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+
+  // Preserve the native splash screen until the first frame is rendered,
+  // preventing any white-screen flash during startup.
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   // Lock to portrait orientation.
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -44,6 +49,12 @@ class ZekrApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Gracefully remove the native splash screen once the first frame is
+    // rendered, ensuring a seamless transition into the app UI.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FlutterNativeSplash.remove();
+    });
+
     return BlocProvider(
       create: (_) => AppSettingsCubit()..loadSettings(),
       child: const _ZekrMaterialApp(),
