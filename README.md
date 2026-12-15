@@ -183,6 +183,6 @@ See [assets/brand/BRAND_IDENTITY.md](assets/brand/BRAND_IDENTITY.md) for the ful
 
 <div align="center">
 
-*May Allah accept it. Do not forget to remember Him.*
+*May Allah accept it. *
 
 </div>
