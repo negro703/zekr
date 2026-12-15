@@ -176,8 +176,8 @@ See [assets/brand/BRAND_IDENTITY.md](assets/brand/BRAND_IDENTITY.md) for the ful
 
 ## Author
 
-**Osama Sowidan**, Software Developer
-[GitHub](https://github.com/sowidan1)
+**Ahmed Abdelfattah**, Mobile App Engineer
+[GitHub](https://github.com/negro703) · [LinkedIn](https://www.linkedin.com/in/ahmedabdelfattah703)
 
 ---
 
